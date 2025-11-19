@@ -4,7 +4,6 @@
 
 #include <string>
 #include "Dictionary.hpp"
-//#include "generalfunctions.hpp"
 
 
 /*
@@ -133,9 +132,6 @@ public:
 
     //get the current team size
     int getTSize() const;
-
-    //Function for catching the wild pokemon
-    void catchPokemon(const Key&);
 
     //For inserting the starter into the team
     void starterinsertTeam(const Key&, const Val&, const Key&);

@@ -207,7 +207,7 @@ void MaxHeap<T>::insertMaxRec(const T NEW_BUFFER[], int position, int secondPos)
 	//If the current position is less than the maxSize, keep copying and calling on the function
 	if(position < maxSize){
         buffer[position] = NEW_BUFFER[position];
-        insertRec(NEW_BUFFER, position + 1, secondPos);
+        insertMaxRec(NEW_BUFFER, position + 1, secondPos);
 
     }
 
@@ -216,7 +216,7 @@ void MaxHeap<T>::insertMaxRec(const T NEW_BUFFER[], int position, int secondPos)
     else if(secondPos >= 0 and position >= maxSize){
         siftUpMax(secondPos);
         siftDownMax(secondPos);
-        insertRec(NEW_BUFFER, position, secondPos - 1);
+        insertMaxRec(NEW_BUFFER, position, secondPos - 1);
     }
 
 	//Case 3
@@ -708,7 +708,7 @@ int MaxHeap<T>::findRec(const T& target, int position) const {
             return position;
     }
     //Otherwise, keep calling on the function with an updated position.
-    findRec(target, position + 1);
+    return findRec(target, position + 1);
 }
 
 /*
@@ -892,7 +892,7 @@ int MaxHeap<T>::numNodes() const {
 
 //Description in .hpp
 template <typename T>
-void MaxHeap<T>::setLeft(BinaryTree<T>* l) {
+void MaxHeap<T>::setLeft(BinaryTree<T>* /* l */) {
     throw string("setLeft: error, not allowed for a heap");
 }
 
@@ -902,7 +902,7 @@ void MaxHeap<T>::setLeft(BinaryTree<T>* l) {
 
 //Description in .hpp
 template <typename T>
-void MaxHeap<T>::setRight(BinaryTree<T>* r) {
+void MaxHeap<T>::setRight(BinaryTree<T>* /* r */) {
     throw string("setRight: error, not allowed for a heap");
 }
 
@@ -912,7 +912,7 @@ void MaxHeap<T>::setRight(BinaryTree<T>* r) {
 
 //Description in .hpp
 template <typename T>
-void MaxHeap<T>::setValue(const T& v) {
+void MaxHeap<T>::setValue(const T& /* v */) {
     throw string("setValue: error, not allowed for a heap");
 }
 

@@ -1,6 +1,16 @@
 #include <iostream>
 #include <fstream>
+#include <sstream>
+#include <thread>
+#include <chrono>
+#include <string>
+#include <cctype>
 using namespace std;
+
+// Forward declarations - functions defined in generalfunctions.tpp
+// These will be available when main.cpp includes generalfunctions.hpp
+void slowPrint(const string& text, int delayMs);
+string getASCIIArt(const string& pokemonName);
 
 /*
  * Asymptotic Analysis - O(n)
@@ -11,14 +21,15 @@ template <typename Key, typename Val>
 void HashTableClosed<Key, Val>::battleTeamPrint(){
 	//Prints the team information in a condensed manner.
 	//Only outputs the name, level, and position in the array
-	cout << "TEAM: " << endl;
-	cout << "-----------TEAM LIST-----------" << endl;
+	slowPrint("TEAM: \n", 6);
+	slowPrint("-----------TEAM LIST-----------\n", 3);
 	for(int i = 0; i < teamMaxSize; i++){
 		if(team[i].k != EMPTY_KEY and team[i].k != TOMBSTONE){
-		cout << "Position: "<< i <<" | Nickname: " << ": " << team[i].k << " - Level: " << team[i].level << endl;
+			slowPrint(getASCIIArt(team[i].v) + "\n", 0);
+			slowPrint("Position: " + to_string(i) + " | Nickname: " + team[i].k + " - Level: " + to_string(team[i].level) + "\n", 6);
 		}
 	}
-	cout << "-------------------------------" << endl;
+	slowPrint("-------------------------------\n", 3);
 }
 
 
@@ -30,21 +41,22 @@ void HashTableClosed<Key, Val>::battleTeamPrint(){
 
 template <typename Key, typename Val>
 void HashTableClosed<Key, Val>::printAll(){
-	cout << "printing out: " << endl << endl;
+	slowPrint("printing out: \n\n", 6);
 
 	//for loop to print all of the information of the team, as long as they are not empty
 	for(int i = 0; i < teamMaxSize; i++){
 		if(team[i].k != EMPTY_KEY and team[i].k != TOMBSTONE){
-			cout << "Nickname: " << ": " << team[i].k << endl;
-			cout << "Name: " << team[i].v << endl;
-			cout << "type: "<< team[i].type << endl;
-			cout << "currHealth: "<< team[i].currHealth << endl;
-			cout << "maxHealth: "<< team[i].maxHealth << endl;
-			cout << "attack: "<< team[i].atk << endl;
-			cout << "defense: "<< team[i].defense << endl;
-			cout << "speed: "<< team[i].speed << endl;
-			cout << "level: " << team[i].level << endl;
-			cout << endl << endl;
+			slowPrint(getASCIIArt(team[i].v) + "\n\n", 0);
+			slowPrint("Nickname: " + team[i].k + "\n", 6);
+			slowPrint("Name: " + team[i].v + "\n", 6);
+			slowPrint("type: " + team[i].type + "\n", 6);
+			slowPrint("currHealth: " + to_string(team[i].currHealth) + "\n", 6);
+			slowPrint("maxHealth: " + to_string(team[i].maxHealth) + "\n", 6);
+			slowPrint("attack: " + to_string(team[i].atk) + "\n", 6);
+			slowPrint("defense: " + to_string(team[i].defense) + "\n", 6);
+			slowPrint("speed: " + to_string(team[i].speed) + "\n", 6);
+			slowPrint("level: " + to_string(team[i].level) + "\n", 6);
+			slowPrint("\n\n", 6);
 		}
 	}
 
@@ -61,25 +73,26 @@ void HashTableClosed<Key, Val>::printAll(){
 
 template <typename Key, typename Val>
 void HashTableClosed<Key, Val>::printBox(){
-	cout << "BOX: " << endl;
+	slowPrint("BOX: \n", 6);
 
 	//Case 1
 	//If there are no elements, tell the user
 	if(size() == 0){
-		cout << "Nothing in the box!" << endl;
+		slowPrint("Nothing in the box!\n", 6);
 	}
 
 	//Case 2
 	else{
 		//Otherwise, loop through the box to find any elements that are not EMPTY or TOMBSTONE
 		// and output them
-		cout << "-----------BOX LIST-----------" << endl;
+		slowPrint("-----------BOX LIST-----------\n", 3);
 		for(int i = 0; i < M; i++){
 			if(ht[i].k != EMPTY_KEY and ht[i].k != TOMBSTONE){
-			cout << "Position: "<< i <<" | Nickname: " << ": " << ht[i].k << " - Level: " << ht[i].level << endl;
+				slowPrint(getASCIIArt(ht[i].v) + "\n", 0);
+				slowPrint("Position: " + to_string(i) + " | Nickname: " + ht[i].k + " - Level: " + to_string(ht[i].level) + "\n", 6);
 			}
 		}
-		cout << "-------------------------------" << endl;
+		slowPrint("-------------------------------\n", 3);
 	}
 
 }
@@ -137,6 +150,7 @@ HashTableClosed<Key, Val>::~HashTableClosed() {
 	//Deletes the dynamic arrays
 	delete[] ht;
 	delete[] team;
+	delete[] boss;
 //	delete[] pokedex;
 }
 
@@ -331,7 +345,7 @@ int HashTableClosed<Key, Val>::hash(const Key& k) const {
 // Key - the target element in question
 // int - integer to be passed through and calculated
 template <typename Key, typename Val>
-int HashTableClosed<Key,Val>::linearProbe(const Key& k, int i) const{
+int HashTableClosed<Key,Val>::linearProbe(const Key& /* k */, int i) const{
 	//return the i argument
 	return i;
 }
@@ -380,8 +394,8 @@ void HashTableClosed<Key, Val>::insertTeam(){
 			team[find].k = wildEnemy.k;
 			team[find].v = wildEnemy.v;
 			team[find].type = wildEnemy.type;
-			team[find].currHealth = wildEnemy.maxHealth;
-			team[find].maxHealth = wildEnemy.currHealth;
+			team[find].currHealth = wildEnemy.currHealth;
+			team[find].maxHealth = wildEnemy.maxHealth;
 			team[find].atk = wildEnemy.atk;
 			team[find].defense = wildEnemy.defense;
 			team[find].speed = wildEnemy.speed;
@@ -394,16 +408,16 @@ void HashTableClosed<Key, Val>::insertTeam(){
 			bool flag = false;							//create a flag = false
 
 			//Case 3
-			for(int count = 1; count <= M; count++){
+			for(int count = 1; count <= teamMaxSize; count++){
 
 				//reset find to initial value, or keep the changes?
-				int temp = (find + linearProbe(k, count)) % M;		//set find equal to new value with the linear probe
+				int temp = (find + linearProbe(k, count)) % teamMaxSize;		//set find equal to new value with the linear probe
 				if(team[temp].k == TOMBSTONE or team[temp].k == EMPTY_KEY){	//if the slot is available, insert
 					team[temp].k = wildEnemy.k;
 					team[temp].v = wildEnemy.v;
 					team[temp].type = wildEnemy.type;
-					team[temp].currHealth = wildEnemy.maxHealth;
-					team[temp].maxHealth = wildEnemy.currHealth;
+					team[temp].currHealth = wildEnemy.currHealth;
+					team[temp].maxHealth = wildEnemy.maxHealth;
 					team[temp].atk = wildEnemy.atk;
 					team[temp].defense = wildEnemy.defense;
 					team[temp].speed = wildEnemy.speed;
@@ -448,8 +462,8 @@ void HashTableClosed<Key, Val>::replaceTeam(int position, Key target) {
 		team[find].k = ht[position].k;
 		team[find].v = ht[position].v;
 		team[find].type = ht[position].type;
-		team[find].currHealth = ht[position].maxHealth;
-		team[find].maxHealth = ht[position].currHealth;
+		team[find].currHealth = ht[position].maxHealth;  // Restore to full health when taking from box
+		team[find].maxHealth = ht[position].maxHealth;
 		team[find].atk = ht[position].atk;
 		team[find].defense = ht[position].defense;
 		team[find].speed = ht[position].speed;
@@ -469,8 +483,8 @@ void HashTableClosed<Key, Val>::replaceTeam(int position, Key target) {
 				team[temp].k = ht[position].k;
 				team[temp].v = ht[position].v;
 				team[temp].type = ht[position].type;
-				team[temp].currHealth = ht[position].maxHealth;
-				team[temp].maxHealth = ht[position].currHealth;
+				team[temp].currHealth = ht[position].maxHealth;  // Restore to full health when taking from box
+				team[temp].maxHealth = ht[position].maxHealth;
 				team[temp].atk = ht[position].atk;
 				team[temp].defense = ht[position].defense;
 				team[temp].speed = ht[position].speed;
@@ -502,8 +516,8 @@ void HashTableClosed<Key, Val>::tempReplace(int position) {
 	wildEnemy.k = team[position].k;
 	wildEnemy.v = team[position].v;
 	wildEnemy.type = team[position].type;
-	wildEnemy.currHealth = team[position].maxHealth;
-	wildEnemy.maxHealth = team[position].currHealth;
+	wildEnemy.currHealth = team[position].currHealth;
+	wildEnemy.maxHealth = team[position].maxHealth;
 	wildEnemy.atk = team[position].atk;
 	wildEnemy.defense = team[position].defense;
 	wildEnemy.speed = team[position].speed;
@@ -541,8 +555,8 @@ void HashTableClosed<Key, Val>::insertBox() {
 		ht[find].k = wildEnemy.k;
 		ht[find].v = wildEnemy.v;
 		ht[find].type = wildEnemy.type;
-		ht[find].currHealth = wildEnemy.maxHealth;
-		ht[find].maxHealth = wildEnemy.currHealth;
+		ht[find].currHealth = wildEnemy.currHealth;
+		ht[find].maxHealth = wildEnemy.maxHealth;
 		ht[find].atk = wildEnemy.atk;
 		ht[find].defense = wildEnemy.defense;
 		ht[find].speed = wildEnemy.speed;
@@ -557,12 +571,12 @@ void HashTableClosed<Key, Val>::insertBox() {
 
 			//reset find to initial value, or keep the changes?
 			int temp = (find + linearProbe(wildEnemy.k, count)) % M;		//set find equal to new value with the linear probe
-			if(ht[temp].k == TOMBSTONE or ht[find].k == EMPTY_KEY){	//if the slot is available, insert
+			if(ht[temp].k == TOMBSTONE or ht[temp].k == EMPTY_KEY){	//if the slot is available, insert
 				ht[temp].k = wildEnemy.k;
 				ht[temp].v = wildEnemy.v;
 				ht[temp].type = wildEnemy.type;
-				ht[temp].currHealth = wildEnemy.maxHealth;
-				ht[temp].maxHealth = wildEnemy.currHealth;
+				ht[temp].currHealth = wildEnemy.currHealth;
+				ht[temp].maxHealth = wildEnemy.maxHealth;
 				ht[temp].atk = wildEnemy.atk;
 				ht[temp].defense = wildEnemy.defense;
 				ht[temp].speed = wildEnemy.speed;
@@ -619,7 +633,7 @@ void HashTableClosed<Key, Val>::insert(const Key& k, const Val& v) {
 
 			//reset find to initial value, or keep the changes?
 			int temp = (find + linearProbe(k, count)) % M;		//set find equal to new value with the linear probe
-			if(ht[temp].k == TOMBSTONE or ht[find].k == EMPTY_KEY){	//if the slot is available, insert
+			if(ht[temp].k == TOMBSTONE or ht[temp].k == EMPTY_KEY){	//if the slot is available, insert
 				ht[temp].k = k;
 				ht[temp].v = v;
 				flag = true;		//set flag true
@@ -709,16 +723,17 @@ template <typename Key, typename Val>
 void HashTableClosed<Key, Val>::printEnemyTeam(){
 
 	//prints the enemy stats
-	cout << "Enemy Team: " << endl;
-	cout << "MEMBER: " << wildEnemy.k << endl;
-	cout << "Value: " << wildEnemy.v << endl;
-	cout << "type: "<< wildEnemy.type << endl;
-	cout << "currHealth: "<< wildEnemy.currHealth << endl;
-	cout << "maxHealth: "<< wildEnemy.maxHealth << endl;
-	cout << "attack: "<< wildEnemy.atk << endl;
-	cout << "defense: "<< wildEnemy.defense << endl;
-	cout << "speed: "<< wildEnemy.speed << endl;
-	cout << "level: " << wildEnemy.level << endl;
+	slowPrint("Enemy Team: \n", 6);
+	slowPrint(getASCIIArt(wildEnemy.v) + "\n\n", 0);
+	slowPrint("MEMBER: " + wildEnemy.k + "\n", 6);
+	slowPrint("Value: " + wildEnemy.v + "\n", 6);
+	slowPrint("type: " + wildEnemy.type + "\n", 6);
+	slowPrint("currHealth: " + to_string(wildEnemy.currHealth) + "\n", 6);
+	slowPrint("maxHealth: " + to_string(wildEnemy.maxHealth) + "\n", 6);
+	slowPrint("attack: " + to_string(wildEnemy.atk) + "\n", 6);
+	slowPrint("defense: " + to_string(wildEnemy.defense) + "\n", 6);
+	slowPrint("speed: " + to_string(wildEnemy.speed) + "\n", 6);
+	slowPrint("level: " + to_string(wildEnemy.level) + "\n", 6);
 
 }
 
@@ -769,16 +784,24 @@ void HashTableClosed<Key, Val>::printWildBattle(int position){
 
 	//print the stats of the wild enemy and the user in battle
 
-	cout << "------------------IN ARENA------------------" << endl;
-	cout <<"\t\t" << wildEnemy.k << endl;
-	cout << "\t\tTYPE: " << wildEnemy.type << endl;
-	cout  << "\t\tHEALTH: " << wildEnemy.currHealth << "/" << wildEnemy.maxHealth << endl;
-	cout << endl << endl;
-	cout  << "\t\t" << team[position].k << endl;
-	cout << "\t\tTYPE: " << team[position].type << endl;
-	cout << "\t\tHEALTH: " << team[position].currHealth << "/" << team[position].maxHealth << endl;
-	cout << "--------------------------------------------" << endl;
-	cout << endl;
+	slowPrint("------------------IN ARENA------------------\n", 3);
+	
+	// Wild Enemy with ASCII art above name
+	string enemyArt = getASCIIArt(wildEnemy.v);
+	slowPrint(enemyArt + "\n", 0);
+	slowPrint(wildEnemy.k + "\n", 6);
+	slowPrint("TYPE: " + wildEnemy.type + "\n", 6);
+	slowPrint("HEALTH: " + to_string(wildEnemy.currHealth) + "/" + to_string(wildEnemy.maxHealth) + "\n", 6);
+	slowPrint("\n\n", 6);
+	
+	// Your Pokemon with ASCII art above name
+	string playerArt = getASCIIArt(team[position].v);
+	slowPrint(playerArt + "\n", 0);
+	slowPrint(team[position].k + "\n", 6);
+	slowPrint("TYPE: " + team[position].type + "\n", 6);
+	slowPrint("HEALTH: " + to_string(team[position].currHealth) + "/" + to_string(team[position].maxHealth) + "\n", 6);
+	slowPrint("--------------------------------------------\n", 3);
+	slowPrint("\n", 6);
 
 }
 
@@ -808,6 +831,9 @@ int HashTableClosed<Key, Val>::battleCheck(int position){
 			return 7;
 		}
 	}
+	
+	// Default case (should never reach here, but satisfies compiler)
+	return 7;
 }
 
 
@@ -866,7 +892,7 @@ void HashTableClosed<Key, Val>::fightWild(int position){
 	 * */
 	//Enemy goes first
 	if(wildEnemy.speed >= team[position].speed){
-		cout << "enemy went first" << endl;
+		slowPrint("enemy went first\n", 6);
 
 		//Check to see damage calculation
 		if(wildEnemy.type == "GRASS"){
@@ -908,7 +934,7 @@ void HashTableClosed<Key, Val>::fightWild(int position){
 
 		//Counterattack from user if still alive
 		if(team[position].currHealth > 0){
-			cout << "counterattack!" << endl;
+			slowPrint("counterattack!\n", 6);
 
 			//Check to see damage calculation
 			if(wildEnemy.type == "GRASS"){
@@ -951,7 +977,7 @@ void HashTableClosed<Key, Val>::fightWild(int position){
 
 	//User goes first, similar process to the code snippet above.
 	else if(team[position].speed > wildEnemy.speed){
-		cout << "you attacked first!" << endl;
+		slowPrint("you attacked first!\n", 6);
 		if(wildEnemy.type == "GRASS"){
 			if(team[position].type == "GRASS"){
 				wildEnemy.currHealth -= (team[position].atk - wildEnemy.defense);
@@ -989,7 +1015,7 @@ void HashTableClosed<Key, Val>::fightWild(int position){
 		}
 
 		if(wildEnemy.currHealth > 0){
-			cout << "enemy counterattack!" << endl;
+			slowPrint("enemy counterattack!\n", 6);
 			if(wildEnemy.type == "GRASS"){
 				if(team[position].type == "GRASS"){
 					team[position].currHealth -= (wildEnemy.atk - team[position].defense);
@@ -1094,7 +1120,7 @@ void HashTableClosed<Key, Val>::healTeam(){
 
 	for(int i = 0; i < teamMaxSize; i++){
 		if(team[i].k == EMPTY_KEY or team[i].k == TOMBSTONE){
-			cout << "Member " << i << " is not here" << endl;
+			slowPrint("Member " + to_string(i) + " is not here\n", 6);
 		}
 		else{
 			team[i].currHealth = team[i].maxHealth;
@@ -1112,34 +1138,34 @@ template <typename Key, typename Val>
 void HashTableClosed<Key, Val>::catchPokemon(){
 	//Check to see if the user wants to name the pokemon
 	//If they do, ask for a name
-	cout << "Would you like to give your partner a nickname? YES or NO" << endl;
-	cout << "Option: ";
+	slowPrint("Would you like to give your partner a nickname? YES or NO\n", 6);
+	slowPrint("Option: ", 6);
 	string option;
 	getline(cin, option);
 	while(option != "YES" and option != "NO"){
-		cout << "That's not an option, dumbass. try again: " << endl;
+		slowPrint("That's not an option, dumbass. try again: \n", 6);
 		getline(cin, option);
 	}
 	if(option == "YES"){
-		cout << "What would you like to name it? " << endl;
+		slowPrint("What would you like to name it? \n", 6);
 		string temp;
 		getline(cin, temp);
 		wildEnemy.k = temp;
 
 	}
 	else{
-		cout << "You decided to not give your BOKIMON a unique name" << endl;
+		slowPrint("You decided to not give your BOKIMON a unique name\n", 6);
 	}
 
 	//if theres not enough space, put it inside the box
 	if(teamSize == teamMaxSize){
-		cout << "Cannot insert inside team, sending to box" << endl;
+		slowPrint("Cannot insert inside team, sending to box\n", 6);
 		insertBox();
 	}
 
 	//if there is space, put it inside the team
 	else{
-		cout << "inserting into team" << endl;
+		slowPrint("inserting into team\n", 6);
 		insertTeam();
 	}
 
@@ -1368,16 +1394,24 @@ void HashTableClosed<Key, Val>::printBoss1Fight(int bossPos, int teamPos){
 	//COUT statements output the boss's current pokemon information, as well
 	// as the users
 
-    cout << "------------------IN ARENA------------------" << endl;
-    cout <<"\t\t" << boss[bossPos].k << endl;
-    cout << "\t\tTYPE: " << boss[bossPos].type << endl;
-    cout  << "\t\tHEALTH: " << boss[bossPos].currHealth << "/" << boss[bossPos].maxHealth << endl;
-    cout << endl << endl;
-    cout  << "\t\t" << team[teamPos].k << endl;
-    cout << "\t\tTYPE: " << team[teamPos].type << endl;
-    cout << "\t\tHEALTH: " << team[teamPos].currHealth << "/" << team[teamPos].maxHealth << endl;
-    cout << "--------------------------------------------" << endl;
-    cout << endl;
+    slowPrint("------------------IN ARENA------------------\n", 3);
+    
+    // Boss Pokemon with ASCII art above name
+    string bossArt = getASCIIArt(boss[bossPos].v);
+    slowPrint(bossArt + "\n", 0);
+    slowPrint(boss[bossPos].k + "\n", 6);
+    slowPrint("TYPE: " + boss[bossPos].type + "\n", 6);
+    slowPrint("HEALTH: " + to_string(boss[bossPos].currHealth) + "/" + to_string(boss[bossPos].maxHealth) + "\n", 6);
+    slowPrint("\n\n", 6);
+    
+    // Your Pokemon with ASCII art above name
+    string playerArt = getASCIIArt(team[teamPos].v);
+    slowPrint(playerArt + "\n", 0);
+    slowPrint(team[teamPos].k + "\n", 6);
+    slowPrint("TYPE: " + team[teamPos].type + "\n", 6);
+    slowPrint("HEALTH: " + to_string(team[teamPos].currHealth) + "/" + to_string(team[teamPos].maxHealth) + "\n", 6);
+    slowPrint("--------------------------------------------\n", 3);
+    slowPrint("\n", 6);
 }
 
 /*
@@ -1398,7 +1432,7 @@ void HashTableClosed<Key, Val>::fightBoss(int bossPos, int position){
 
 	//Enemy is Faster, Goes first
 	if(boss[bossPos].speed >= team[position].speed){
-		cout << "enemy went first" << endl;
+		slowPrint("enemy went first\n", 6);
 
 		//Calculate the damage output based on the typings
 		if(boss[bossPos].type == "GRASS"){
@@ -1439,7 +1473,7 @@ void HashTableClosed<Key, Val>::fightBoss(int bossPos, int position){
 
 		//If the user is able to survive the enemy attack, do the same calculations
 		if(team[position].currHealth > 0){
-			cout << "counterattack!" << endl;
+			slowPrint("counterattack!\n", 6);
 			if(boss[bossPos].type == "GRASS"){
 				if(team[position].type == "GRASS"){
 					boss[bossPos].currHealth -= (team[position].atk - boss[bossPos].defense);
@@ -1481,7 +1515,7 @@ void HashTableClosed<Key, Val>::fightBoss(int bossPos, int position){
 
 	//The user goes first
 	else if(team[position].speed > boss[bossPos].speed){
-		cout << "you attacked first!" << endl;
+		slowPrint("you attacked first!\n", 6);
 
 		//Calculate the damage based on the typings
 		if(boss[bossPos].type == "GRASS"){
@@ -1522,7 +1556,7 @@ void HashTableClosed<Key, Val>::fightBoss(int bossPos, int position){
 
 		//Enemy counterattack if able to survive
 		if(boss[bossPos].currHealth > 0){
-			cout << "enemy counterattack!" << endl;
+			slowPrint("enemy counterattack!\n", 6);
 			if(boss[bossPos].type == "GRASS"){
 				if(team[position].type == "GRASS"){
 					team[position].currHealth -= (boss[bossPos].atk - team[position].defense);

@@ -2,6 +2,10 @@
 #include "MaxHeap.hpp"
 #include "HashTableClosed.hpp"
 #include <ctime>
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <cstdlib>
 /*
  * TODO
  * NOTICE*
@@ -27,39 +31,42 @@ int main(){
 		int bossNumber = 1;		//Keeps track of how many bosses the user has defeated. Increases the more the user has defeated
 
 		//Below is just the introductory jargon that gets some user information
-		cout << "Hello there! Welcome to the world of LASPO! My name is KRAMER! People call me the BOKIMON PROF!" << endl;
-		cout << "This world is inhabited by creatures called BOKIMON! For some people, BOKIMON are pets. Others use them for fights."
-			<<	endl <<"Myself...I study BOKIMON as a profession." << endl;
-		cout << "First, what is your name? ";
+		slowPrint("Hello there! Welcome to the world of LASPO! My name is KRAMER! People call me the BOKIMON PROF!\n", 6);
+		slowPrint("This world is inhabited by creatures called BOKIMON! For some people, BOKIMON are pets. Others use them for fights.\n", 6);
+		slowPrint("Myself...I study BOKIMON as a profession.\n", 6);
+		slowPrint("First, what is your name? ", 6);
 		getline(cin, name);
 		nameCheck(name);
 		while(nameCheck(name) == false){
-			cout << "Name is too long, has to be 8 characters or under. Try again." << endl;
+			slowPrint("Name is too long, has to be 8 characters or under. Try again.\n", 6);
 			getline(cin, name);
 		}
-		cout << "Your name is " << name << "? That's a terrible name! Whatever." << endl;
-		cout << "I also have a grandson your age! What was his name again? " << endl;
+		slowPrint("Your name is " + name + "? That's a terrible name! Whatever.\n", 6);
+		slowPrint("I also have a grandson your age! What was his name again? \n", 6);
 		getline(cin, rivalname);
 		nameCheck(rivalname);
 		while(nameCheck(rivalname) == false){
-			cout << "Name is too long, has to be 8 characters or under. Try again." << endl;
+			slowPrint("Name is too long, has to be 8 characters or under. Try again.\n", 6);
 			getline(cin, rivalname);
 		}
-		cout << "That's right! " << rivalname << " is his name!" << endl;
-		cout << "Either way, I'm sure you have read the README file to figure out what's going on, so no explaining in here." << endl;
-		cout <<"This time, you only need to beat 3 gyms before facing the CHAMPION. GOOD LUCK!" << endl;
+		slowPrint("That's right! " + rivalname + " is his name!\n", 6);
+		slowPrint("Either way, I'm sure you have read the README file to figure out what's going on, so no explaining in here.\n", 6);
+		slowPrint("This time, you only need to beat 3 gyms before facing the CHAMPION. GOOD LUCK!\n", 6);
 
 		//Below, the user is able to choose what Pokemon they want to start with, given a selection of 3 options
-		cout << "Speaking of which, you get to pick a starter to help you with your journey! Which starter would you like to choose? "<< endl;
-		cout << "Options: " << endl;
-		cout << "CHARMANDER" << endl;
-		cout << "BULBASAUR" << endl;
-		cout << "SQUIRTLE" << endl;
-		cout << "I choose: " << endl;
+		slowPrint("Speaking of which, you get to pick a starter to help you with your journey! Which starter would you like to choose? \n", 6);
+		slowPrint("Options: \n", 6);
+		slowPrint("CHARMANDER\n", 6);
+		slowPrint(getASCIIArt("CHARMANDER") + "\n\n", 0);
+		slowPrint("BULBASAUR\n", 6);
+		slowPrint(getASCIIArt("BULBASAUR") + "\n\n", 0);
+		slowPrint("SQUIRTLE\n", 6);
+		slowPrint(getASCIIArt("SQUIRTLE") + "\n\n", 0);
+		slowPrint("I choose: ", 6);
 		string starterChoose;
 		getline(cin, starterChoose);
 		while(starterChoose != "CHARMANDER" and starterChoose != "SQUIRTLE" and starterChoose != "BULBASAUR"){
-			cout << "That's not an option, dumbass. try again: " << endl;
+			slowPrint("That's not an option, dumbass. try again: \n", 6);
 			getline(cin, starterChoose);
 			}
 
@@ -74,49 +81,48 @@ int main(){
 			type = "GRASS";
 		}
 
-		string user_input;		//string to hold the user information for the loop
+		string user_input = "";		//string to hold the user information for the loop
 		user.starterinsertTeam(starterChoose, starterChoose, type);			//Inserting the starter into the team
 
 		//For loop that keeps the game going until the user inputs "QUIT"
 		while(user_input != "QUIT"){
-			cout << "still in this loop" << endl;
 
 			/*
 			 * Section of code that displays the text from the test file
 			 * */
 			string displayText;
 			fstream file;
-			file.open("final-project-TuetrungNguyen/1215final/ABCFINAL/CS20REALFINAL/src/display.txt", ios::in);
+			file.open("display.txt", ios::in);
 
 			if (file.fail())
 			{
-				cout << "ERROR! Could not Display Properly" << endl;
+				slowPrint("ERROR! Could not Display Properly\n", 6);
 				exit(EXIT_FAILURE);
 			}
 
 			while(!file.eof()){
 				getline(file, displayText);
-				cout << displayText << endl;;
+				slowPrint(displayText + "\n", 0);
 			}
 			file.close();
 
 			//In the basic area, these are the options the user has to choose from
 			//Gets the user input, and go from there
 
-			cout << "STORE" << endl;
-			cout << "BOKE CENTER" << endl;
-			cout << "WILD" << endl;
-			cout << "CHALLENGE" << endl;
-			cout << "TEAM" << endl;
-			cout << "INVENTORY" << endl;
-			cout << "QUIT" << endl;
+			slowPrint("STORE\n", 10);
+			slowPrint("BOKE CENTER\n", 10);
+			slowPrint("WILD\n", 10);
+			slowPrint("CHALLENGE\n", 10);
+			slowPrint("TEAM\n", 10);
+			slowPrint("INVENTORY\n", 10);
+			slowPrint("QUIT\n", 10);
 
-			cout << "Choose Option: " << endl;
+			slowPrint("Choose Option: ", 6);
 
 			getline(cin, user_input);
 			while(user_input != "STORE" and user_input != "CHALLENGE" and user_input != "BOKE CENTER" and user_input != "WILD" and user_input != "FIGHT"
 					and user_input != "TEAM" and user_input != "INVENTORY" and user_input != "QUIT"){
-				cout << "That's not an option, dumbass. try again: " << endl;
+				slowPrint("That's not an option, dumbass. try again: ", 6);
 				getline(cin, user_input);
 			}
 
@@ -134,28 +140,28 @@ int main(){
 			//Checks the inventory of the user. displays the potions and pokeballs they have, as well
 			//as the amount of money they have as well.
 			else if(user_input == "INVENTORY"){
-				cout << "Potions: " << endl;
+				slowPrint("Potions: \n", 6);
 				potions.display(0);
-				cout << "Pokeballs: " << endl;
+				slowPrint("Pokeballs: \n", 6);
 				pokeballs.display(0);
-				cout << "Money: $" << user.getMoney() << endl;
-				cout << "Would you like to sort the inventory?" << endl;
-				cout << "Note: This will not actually change the array, only visually." << endl;
-				cout << "YES or NO: ";
+				slowPrint("Money: $" + to_string(user.getMoney()) + "\n", 6);
+				slowPrint("Would you like to sort the inventory?\n", 6);
+				slowPrint("Note: This will not actually change the array, only visually.\n", 6);
+				slowPrint("YES or NO: ", 6);
 				string inOption;
 				getline(cin, inOption);
 				while(inOption != "YES" and inOption != "NO"){
-					cout << "Not an option, try again" << endl;
+					slowPrint("Not an option, try again\n", 6);
 					getline(cin, inOption);
 				}
 				if(inOption == "YES"){
 					potions.heapsort();
-					cout << "Potions: " << endl;
+					slowPrint("Potions: \n", 6);
 					potions.display(0);
 
 				}
 				else if(inOption == "NO"){
-					cout << "Leaving inventory!" << endl;
+					slowPrint("Leaving inventory!\n", 6);
 				}
 
 			}
@@ -175,28 +181,28 @@ int main(){
 			else if(user_input == "BOKE CENTER"){
 
 				//Getting the user input
-				cout << "Hello There! What would you like to do today?" << endl;
-				cout << "\tHEAL" << endl;
-				cout << "\tBOX" << endl;
-				cout << "\tDEX" << endl;
-				cout << "OPTION: " ;
+				slowPrint("Hello There! What would you like to do today?\n", 6);
+				slowPrint("\tHEAL\n", 10);
+				slowPrint("\tBOX\n", 10);
+				slowPrint("\tDEX\n", 10);
+				slowPrint("OPTION: ", 6);
 				string centerOption;
 				getline(cin, centerOption);
 				while(centerOption != "BOX" and centerOption != "HEAL" and centerOption != "DEX"){
-					cout << "Not an option, try again" << endl;
+					slowPrint("Not an option, try again\n", 6);
 					getline(cin, centerOption);
 				}
 
 				//Uses the heal team function to heal entire team
 				if(centerOption == "HEAL"){
-					cout << "Healing team..." << endl;
+					slowPrint("Healing team...\n", 6);
 					user.healTeam();
-					cout << "Done Healing!" << endl;
+					slowPrint("Done Healing!\n", 6);
 				}
 
 				//Does not work
 				else if(centerOption == "DEX"){
-					cout << "Work in progress!" << endl;
+					slowPrint("Work in progress!\n", 6);
 				}
 
 				//BOX OPTION
@@ -205,20 +211,20 @@ int main(){
 				//  TAKE OUT OF BOX - Take a box member and put it inside the team
 				else if(centerOption == "BOX"){
 
-					cout << "What would you like to do? " << endl;
-					cout << "\tVIEW" << endl;
-					cout << "\tINSERT TO BOX" << endl;
-					cout << "\tTAKE OUT OF BOX" << endl;
+					slowPrint("What would you like to do? \n", 6);
+					slowPrint("\tVIEW\n", 10);
+					slowPrint("\tINSERT TO BOX\n", 10);
+					slowPrint("\tTAKE OUT OF BOX\n", 10);
 					string boxOption;
 					getline(cin, boxOption);
 					while(boxOption != "VIEW" and boxOption != "TAKE OUT OF BOX" and boxOption != "INSERT TO BOX"){
-						cout << "Not an option, try again" << endl;
+						slowPrint("Not an option, try again\n", 6);
 						getline(cin, boxOption);
 					}
 
 					if(boxOption == "VIEW"){
 						if(user.size() <= 0){
-							cout << "EMPTY BOX" << endl;
+							slowPrint("EMPTY BOX\n", 6);
 						}
 						else{
 							user.printBox();
@@ -226,19 +232,19 @@ int main(){
 					}
 					else if(boxOption == "INSERT TO BOX"){
 						if(user.getTSize() <= 1){
-							cout << "Cannot have less than one member in the party" << endl;
+							slowPrint("Cannot have less than one member in the party\n", 6);
 						}
 						else{
-							cout << "Which member do you want to insert into the BOX?" << endl;
-							cout << "Option: ";
+							slowPrint("Which member do you want to insert into the BOX?\n", 6);
+							slowPrint("Option: ", 6);
 							string removeMember;
 							getline(cin, removeMember);
 							if(user.switchPokemonBattle(removeMember) == -5){
-								cout << "No BokiMon matches that nickname in the team" << endl;
+								slowPrint("No BokiMon matches that nickname in the team\n", 6);
 							}
 
 							else{
-								cout << "Sending to the BOX!" << endl;
+								slowPrint("Sending to the BOX!\n", 6);
 								int temp = user.switchPokemonBox(removeMember);
 							//	cout << "Temp Position: " << temp << endl;
 
@@ -251,17 +257,17 @@ int main(){
 					}
 
 					else if(boxOption == "TAKE OUT OF BOX"){
-						cout << "Which BokiMon from the Box would you like to put into the team?" << endl;
-						cout << "Option: " << endl;
+						slowPrint("Which BokiMon from the Box would you like to put into the team?\n", 6);
+						slowPrint("Option: \n", 6);
 						string replaceMember;
 						getline(cin, replaceMember);
 						if(user.findBox(replaceMember) == -5){
-							cout << "No BokiMon matches that nickname in the team" << endl;
+							slowPrint("No BokiMon matches that nickname in the team\n", 6);
 						}
 
 						else{
 							if(user.getTSize() == 6){
-								cout << "Team is full! Who would you like to replace? " << endl;
+								slowPrint("Team is full! Who would you like to replace? \n", 6);
 							}
 							else{
 								int temp = user.findBox(replaceMember);
@@ -285,19 +291,19 @@ int main(){
 			 * */
 			else if(user_input == "STORE"){
 				//Getting user input
-				cout << "Hello! Would you like to BUY or SELL?" << endl;
-				cout << "OPTION: ";
+				slowPrint("Hello! Would you like to BUY or SELL?\n", 6);
+				slowPrint("OPTION: ", 6);
 				string store_option;
 				getline(cin, store_option);
 				while(store_option != "BUY" and store_option != "SELL"){
-					cout << "Not an option, try again" << endl;
+					slowPrint("Not an option, try again\n", 6);
 					getline(cin, store_option);
 				}
 
 
 				//Does not work
 				if(store_option == "SELL"){
-					cout << "Option still work in progress" << endl;
+					slowPrint("Option still work in progress\n", 6);
 				}
 
 				//BUY OPTION
@@ -306,36 +312,36 @@ int main(){
 
 					//Loop that keeps the user inside the buy option until the QUIT
 					while(storeCheck != false){
-						cout << "Hello there! What would you like to purchase?" << endl;
-						cout << "ITEMS:" << endl;
-						cout << "\tPOTION       - $50" << endl;
-						cout << "\t\tRestores 20 HP" << endl << endl;
+						slowPrint("Hello there! What would you like to purchase?\n", 6);
+						slowPrint("ITEMS:\n", 6);
+						slowPrint("\tPOTION       - $50\n", 10);
+						slowPrint("\t\tRestores 20 HP\n\n", 10);
 
-						cout << "\tSUPER POTION - $100" << endl;
-						cout << "\t\tRestores 40 HP" << endl<< endl;
+						slowPrint("\tSUPER POTION - $100\n", 10);
+						slowPrint("\t\tRestores 40 HP\n\n", 10);
 
-						cout << "\tHYPER POTION - $150" << endl;
-						cout << "\t\tRestores 100 HP" << endl<< endl;
+						slowPrint("\tHYPER POTION - $150\n", 10);
+						slowPrint("\t\tRestores 100 HP\n\n", 10);
 
-						cout << "\tBOKIBALL     - $75" << endl;
-						cout << "\t\tNormal chance of catching a BokiMon" << endl<< endl;
+						slowPrint("\tBOKIBALL     - $75\n", 10);
+						slowPrint("\t\tNormal chance of catching a BokiMon\n\n", 10);
 
-						cout << "\tGREAT BALL   - $150" << endl;
-						cout << "\t\tGreat chance of catching a BokiMon" << endl<< endl;
+						slowPrint("\tGREAT BALL   - $150\n", 10);
+						slowPrint("\t\tGreat chance of catching a BokiMon\n\n", 10);
 
-						cout << "\tULTRA BALL   - $225" << endl;
-						cout << "\t\tBest chance of catching a BokiMon" << endl<< endl;
+						slowPrint("\tULTRA BALL   - $225\n", 10);
+						slowPrint("\t\tBest chance of catching a BokiMon\n\n", 10);
 
-						cout << "QUIT" << endl << endl;
+						slowPrint("QUIT\n\n", 10);
 
-						cout << "Amount of Money: $" << user.getMoney() << endl;
+						slowPrint("Amount of Money: $" + to_string(user.getMoney()) + "\n", 6);
 
-						cout << "OPTION: ";
+						slowPrint("OPTION: ", 6);
 						string storeSelect;
 						getline(cin, storeSelect);
 					    while(storeSelect != "POTION" and storeSelect != "SUPER POTION" and storeSelect != "HYPER POTION"
 					    		and storeSelect != "BOKIBALL" and storeSelect != "GREAT BALL" and storeSelect != "ULTRA BALL" and storeSelect != "MASTER BALL" and storeSelect != "QUIT"){
-					        cout << "That's not an option, dumbass. try again: " << endl;
+					        slowPrint("That's not an option, dumbass. try again: \n", 6);
 					        getline(cin, storeSelect);
 					    }
 
@@ -345,71 +351,71 @@ int main(){
 
 					    if(storeSelect == "QUIT"){
 					    	storeCheck = false;
-					    	cout << "Come again soon!" << endl;
+					    	slowPrint("Come again soon!\n", 6);
 					    }
 					    else if(storeSelect == "POTION"){
 					    	if((user.getMoney() - 50) < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 						    	potions.insertMax(20);
-						    	cout << "You Bought A Potion!" << endl;
+						    	slowPrint("You Bought A Potion!\n", 6);
 						    	user.moneyExchange(50, false);
 					    	}
 					    }
 					    else if(storeSelect == "SUPER POTION"){
 					    	if((user.getMoney() - 100) < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 					    	potions.insertMax(40);
-					    	cout << "You Bought A Super Poption!" << endl;
+					    	slowPrint("You Bought A Super Poption!\n", 6);
 					    	user.moneyExchange(100, false);
 					    	}
 					    }
 					    else if(storeSelect == "HYPER POTION"){
 					    	if(user.getMoney() - 150 < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 						    	potions.insertMax(100);
-						    	cout << "You Bought A Hyper Poption!" << endl;
+						    	slowPrint("You Bought A Hyper Poption!\n", 6);
 						    	user.moneyExchange(150, false);
 					    	}
 					    }
 					    else if(storeSelect == "BOKIBALL"){
 					    	if(user.getMoney() - 75 < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 						    	pokeballs.insert(4);
-						    	cout << "You Bought A BokiBall!" << endl;
+						    	slowPrint("You Bought A BokiBall!\n", 6);
 						    	user.moneyExchange(75, false);
 					    	}
 					    }
 					    else if(storeSelect == "GREAT BALL"){
 					    	if(user.getMoney() - 150 < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 						    	pokeballs.insert(3);
-						    	cout << "You Bought A Great Ball!" << endl;
+						    	slowPrint("You Bought A Great Ball!\n", 6);
 						    	user.moneyExchange(150, false);
 					    	}
 					    }
 					    else if(storeSelect == "ULTRA BALL"){
 					    	if(user.getMoney() - 225 < 0){
-					    		cout << "Not enough money!" << endl;
+					    		slowPrint("Not enough money!\n", 6);
 					    	}
 					    	else{
 						    	pokeballs.insert(2);
 						    	user.moneyExchange(225, false);
-						    	cout << "You Bought A Ultra Ball!" << endl;
+						    	slowPrint("You Bought A Ultra Ball!\n", 6);
 					    	}
 					    }
 					    else if(storeSelect == "MASTER BALL"){
 					    	pokeballs.insert(1);
-					    	cout << "You Bought A MASTER BALL!" << endl;
+					    	slowPrint("You Bought A MASTER BALL!\n", 6);
 					    }
 					}
 				}
@@ -425,36 +431,36 @@ int main(){
 			else if(user_input == "WILD"){
 				//Cannot go into the wild area if the entire team is dead
 				if(user.getAlive() == false){
-					cout << "Can't go into the Wild, out of usable BokiMon!" << endl;
+					slowPrint("Can't go into the Wild, out of usable BokiMon!\n", 6);
 				}
 				else{
 					//Section of initial setup for later, don't worry about it
 					string areadisplayText;
 				    fstream areafile;
-				    cout << "Which are would you like to visit?" << endl;
+				    slowPrint("Which are would you like to visit?\n", 6);
 				    string user_input;
 				    string typeInsert;
 				    int lineNum = 0;
 
-				    areafile.open("final-project-TuetrungNguyen/1215final/ABCFINAL/CS20REALFINAL/src/wildforest.txt", ios::in);
+				    areafile.open("wildforest.txt", ios::in);
 
 				    if (areafile.fail())
 				    {
-				        cout << "ERROR! Could not Display Properly" << endl;
+				        slowPrint("ERROR! Could not Display Properly\n", 6);
 				        exit(EXIT_FAILURE);
 				    }
 
 				    //Ask for user input for which region they want to go.
 				    //The region they select changes what pokemon they will encounter
-				    cout << "FOREST" << endl;
-				    cout << "DESERT" << endl;
-				    cout << "BEACH" << endl;
-				    cout << "Choose Option: " << endl;
+				    slowPrint("FOREST\n", 10);
+				    slowPrint("DESERT\n", 10);
+				    slowPrint("BEACH\n", 10);
+				    slowPrint("Choose Option: ", 6);
 
 				    //Getting user input
 				    getline(cin, user_input);
 				    while(user_input != "FOREST" and user_input != "DESERT" and user_input != "BEACH"){
-				        cout << "That's not an option, dumbass. try again: " << endl;
+				        slowPrint("That's not an option, dumbass. try again: \n", 6);
 				        getline(cin, user_input);
 				    }
 
@@ -465,7 +471,7 @@ int main(){
 				            getline(areafile, areadisplayText);
 				            lineNum++;
 				            if(lineNum >= 1 and lineNum <= 4){
-				                cout << areadisplayText << endl;
+				                slowPrint(areadisplayText + "\n", 0);
 				            }
 				        }
 
@@ -476,7 +482,7 @@ int main(){
 				            getline(areafile, areadisplayText);
 				            lineNum++;
 				            if(lineNum >= 6 and lineNum <= 17){
-				                cout << areadisplayText << endl;
+				                slowPrint(areadisplayText + "\n", 0);
 				            }
 				        }
 				    }
@@ -486,27 +492,27 @@ int main(){
 				            getline(areafile, areadisplayText);
 				            lineNum++;
 				            if(lineNum >= 20 and lineNum <= 29){
-				                cout << areadisplayText << endl;
+				                slowPrint(areadisplayText + "\n", 0);
 				            }
 				        }
 				    }
 
 				    areafile.close();
-			        cout << "While walking, you have encountered an enemy!" << endl;
-			        cout << "Would you like to fight?" << endl;
-			        cout << "YES or NO: ";
+			        slowPrint("While walking, you have encountered an enemy!\n", 6);
+			        slowPrint("Would you like to fight?\n", 6);
+			        slowPrint("YES or NO: ", 6);
 			        string input;
 
 			        //Gives the user the option if they want to fight
 			        getline(cin, input);
 					while(input != "YES" and input != "NO"){
-						cout << "That's not an option, dumbass. try again: " << endl;
+						slowPrint("That's not an option, dumbass. try again: \n", 6);
 						getline(cin, input);
 					}
 
 					//if the user wants to fight
 					if(input == "YES"){
-						cout << "Fighting!" << endl;
+						slowPrint("Fighting!\n", 6);
 						user.createWildEnemy(typeInsert);
 						user.printEnemyTeam();
 						bool team_alive = true;
@@ -518,7 +524,7 @@ int main(){
 
 							//Ends the fight and levels up the user if they win
 							if(user.checkWildEnemy() == false){
-								cout << "You won the fight!" << endl;
+								slowPrint("You won the fight!\n", 6);
 								user.levelUpTeam();
 								enemy_alive = false;
 								break;
@@ -526,26 +532,26 @@ int main(){
 							//Below code is used to determine which pokemon in the team is fighting
 							fightPosition = user.battleCheck(fightPosition);
 							if(fightPosition == 7){
-								cout << "Out of BOKIMON! Running away!" << endl;
+								slowPrint("Out of BOKIMON! Running away!\n", 6);
 								team_alive = false;
 								break;
 							}
 
 							else if(fightPosition == 10){
-								cout << "Your Ally has fainted! Please Choose Another combatant!" << endl;
+								slowPrint("Your Ally has fainted! Please Choose Another combatant!\n", 6);
 								user.battleTeamPrint();
 								bool switchBool = false;
 								string switchName;
 								while(switchBool == false){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -554,32 +560,32 @@ int main(){
 								}
 							}
 							user.printWildBattle(fightPosition);
-							cout << "ACTIONS:" << endl;
-							cout << "\t ATTACK" << endl;
-							cout << "\t POTIONS" << endl;
-							cout << "\t CATCH" << endl;
-							cout << "\t BOKIMON" << endl;
-							cout << "\t RUN" << endl << endl;;
-							cout << "OPTION: " << endl;
+							slowPrint("ACTIONS:\n", 6);
+							slowPrint("\t ATTACK\n", 10);
+							slowPrint("\t POTIONS\n", 10);
+							slowPrint("\t CATCH\n", 10);
+							slowPrint("\t BOKIMON\n", 10);
+							slowPrint("\t RUN\n\n", 10);
+							slowPrint("OPTION: ", 6);
 							string option;
 							getline(cin, option);
 							while(option != "ATTACK" and option != "POTIONS" and option != "CATCH"
 									and option != "BOKIMON" and option != "RUN"){
-								cout << "That's not an option, dumbass. try again: " << endl;
+								slowPrint("That's not an option, dumbass. try again: \n", 6);
 								getline(cin, option);
 								}
 							if (option == "ATTACK"){
-								cout << "Attacking!" << endl;
+								slowPrint("Attacking!\n", 6);
 								user.fightWild(fightPosition);
 							}
 
 							else if(option == "POTIONS"){
 								int pot = potions.potionUse();
 								if(pot == 0){
-									cout << "No potions left to use!" << endl;
+									slowPrint("No potions left to use!\n", 6);
 								}
 								else{
-									cout << "Healing!" << endl;
+									slowPrint("Healing!\n", 6);
 									user.potionHeal(fightPosition, pot);
 								}
 
@@ -588,21 +594,21 @@ int main(){
 							else if(option == "CATCH"){
 								int ball = pokeballs.ballUse();
 								if(ball == 0){
-									cout << "No balls left to use!" << endl;
+									slowPrint("No balls left to use!\n", 6);
 								}
 								else{
-									cout << "Throwing your best BokiBall!" << endl;
+									slowPrint("Throwing your best BokiBall!\n", 6);
 									int x = rand() % (ball - 1 + 1) + 1;
-									cout << "Number is ... " << x << endl;
+									slowPrint("Number is ... " + to_string(x) + "\n", 6);
 									if(x == 1){
-										cout << "You caught the BokiMon!" << endl;
+										slowPrint("You caught the BokiMon!\n", 6);
 										user.catchPokemon();
 										break;
 									}
 									else{
-										cout << "Oh No! It escaped the ball!" << endl;
+										slowPrint("Oh No! It escaped the ball!\n", 6);
 									}
-									cout << "Number of balls left: " << endl;
+									slowPrint("Number of balls left: \n", 6);
 									pokeballs.display(0);
 
 								}
@@ -610,24 +616,24 @@ int main(){
 
 							else if (option == "BOKIMON"){
 								user.battleTeamPrint();
-								cout << "Would you like to switch BokiMons? YES or NO" << endl;
+								slowPrint("Would you like to switch BokiMons? YES or NO\n", 6);
 								string switchOption;
 								getline(cin, switchOption);
 								while(switchOption != "YES" and switchOption != "NO"){
-									cout << "That's not an option, dumbass. try again: " << endl;
+									slowPrint("That's not an option, dumbass. try again: \n", 6);
 									getline(cin, switchOption);
 								}
 								if(switchOption == "YES"){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									string switchName;
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -637,7 +643,7 @@ int main(){
 							}
 
 							else if(option == "RUN"){
-								cout << "You ran away!" << endl;
+								slowPrint("You ran away!\n", 6);
 								break;
 							}
 
@@ -645,46 +651,45 @@ int main(){
 
 					}
 					else if(input == "NO"){
-						cout << "You ran away!" << endl;
+						slowPrint("You ran away!\n", 6);
 					}
-					cout << "Done fighting" << endl;
-					cout << "back here" << endl;
+					slowPrint("Done fighting\n", 6);
 				}
 
 				}
 
 			else if(user_input == "CHALLENGE"){
 				if(user.getAlive() == false){
-					cout << "Can't go into the Wild, out of usable BokiMon!" << endl;
+					slowPrint("Can't go into the Wild, out of usable BokiMon!\n", 6);
 				}
 				else{
-					cout << "You decided to challenge the gym boss!" << endl;
+					slowPrint("You decided to challenge the gym boss!\n", 6);
 					if(bossNumber == 1 or bossNumber == 2 or bossNumber == 3){
-						cout << "Fighting the gym!" << endl;
+						slowPrint("Fighting the gym!\n", 6);
 						user.populateEnemy(bossNumber);
 						int bossPosition = 0;
 						while(bossPosition != 3){
 							fightPosition = user.battleCheck(fightPosition);
 							if(fightPosition == 7){
-								cout << "Out of BOKIMON! Running away!" << endl;
+								slowPrint("Out of BOKIMON! Running away!\n", 6);
 								break;
 							}
 
 							else if(fightPosition == 10){
-								cout << "You're Ally has fainted! Please Choose Another combatant!" << endl;
+								slowPrint("You're Ally has fainted! Please Choose Another combatant!\n", 6);
 								user.battleTeamPrint();
 								bool switchBool = false;
 								string switchName;
 								while(switchBool == false){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -694,38 +699,38 @@ int main(){
 							}
 
 							user.printBoss1Fight(bossPosition,fightPosition);
-							cout << "ACTIONS:" << endl;
-							cout << "\t ATTACK" << endl;
-							cout << "\t POTIONS" << endl;
-							cout << "\t BOKIMON" << endl;
-							cout << "OPTION: " << endl;
+							slowPrint("ACTIONS:\n", 6);
+							slowPrint("\t ATTACK\n", 10);
+							slowPrint("\t POTIONS\n", 10);
+							slowPrint("\t BOKIMON\n", 10);
+							slowPrint("OPTION: ", 6);
 							string option;
 							getline(cin, option);
 							while(option != "ATTACK" and option != "POTIONS" and option != "BOKIMON"){
-								cout << "That's not an option, dumbass. try again: " << endl;
+								slowPrint("That's not an option, dumbass. try again: \n", 6);
 								getline(cin, option);
 							}
 
 							if(option == "BOKIMON"){
 								user.battleTeamPrint();
-								cout << "Would you like to switch BokiMons? YES or NO" << endl;
+								slowPrint("Would you like to switch BokiMons? YES or NO\n", 6);
 								string switchOption;
 								getline(cin, switchOption);
 								while(switchOption != "YES" and switchOption != "NO"){
-									cout << "That's not an option, dumbass. try again: " << endl;
+									slowPrint("That's not an option, dumbass. try again: \n", 6);
 									getline(cin, switchOption);
 								}
 								if(switchOption == "YES"){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									string switchName;
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -735,7 +740,7 @@ int main(){
 							}
 
 							else if(option == "ATTACK"){
-								cout << "Attacking!" << endl;
+								slowPrint("Attacking!\n", 6);
 								user.fightWild(fightPosition);
 								user.fightBoss(bossPosition, fightPosition);
 							}
@@ -743,16 +748,16 @@ int main(){
 							else if(option == "POTIONS"){
 								int pot = potions.potionUse();
 								if(pot == 0){
-									cout << "No potions left to use!" << endl;
+									slowPrint("No potions left to use!\n", 6);
 								}
 								else{
-									cout << "Healing!" << endl;
+									slowPrint("Healing!\n", 6);
 									user.potionHeal(fightPosition, pot);
 								}
 							}
 
 							else if(option == "QUIT"){
-								cout << "quitting" << endl;
+								slowPrint("quitting\n", 6);
 								break;
 							}
 
@@ -760,7 +765,7 @@ int main(){
 								bossPosition++;
 							}
 							if(bossPosition == 3){
-								cout << "You won the GYM BATTLE!" << endl;
+								slowPrint("You won the GYM BATTLE!\n", 6);
 								user.levelUpTeam();
 								bossNumber++;
 								break;
@@ -770,34 +775,34 @@ int main(){
 					}
 
 					else if(bossNumber == 4){
-						cout << "You're now able to challenge the CHAMPION!" << endl;
-						cout << "When you arrive inside the building, you see you rival, " << rivalname << "!!!" << endl;
-						cout << "Prepare to meet your doom, " << name << "!" << endl;
-						cout << "Fighting " << rivalname << "!" << endl;
+						slowPrint("You're now able to challenge the CHAMPION!\n", 6);
+						slowPrint("When you arrive inside the building, you see you rival, " + rivalname + "!!!\n", 6);
+						slowPrint("Prepare to meet your doom, " + name + "!\n", 6);
+						slowPrint("Fighting " + rivalname + "!\n", 6);
 						user.populateEnemy(bossNumber);
 						int bossPosition = 0;
 						while(bossPosition != 6){
 							fightPosition = user.battleCheck(fightPosition);
 							if(fightPosition == 7){
-								cout << "Out of BOKIMON! Running away!" << endl;
+								slowPrint("Out of BOKIMON! Running away!\n", 6);
 								break;
 							}
 
 							else if(fightPosition == 10){
-								cout << "You're Ally has fainted! Please Choose Another combatant!" << endl;
+								slowPrint("You're Ally has fainted! Please Choose Another combatant!\n", 6);
 								user.battleTeamPrint();
 								bool switchBool = false;
 								string switchName;
 								while(switchBool == false){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -807,38 +812,38 @@ int main(){
 							}
 
 							user.printBoss1Fight(bossPosition,fightPosition);
-							cout << "ACTIONS:" << endl;
-							cout << "\t ATTACK" << endl;
-							cout << "\t POTIONS" << endl;
-							cout << "\t BOKIMON" << endl;
-							cout << "OPTION: " << endl;
+							slowPrint("ACTIONS:\n", 6);
+							slowPrint("\t ATTACK\n", 10);
+							slowPrint("\t POTIONS\n", 10);
+							slowPrint("\t BOKIMON\n", 10);
+							slowPrint("OPTION: ", 6);
 							string option;
 							getline(cin, option);
 							while(option != "ATTACK" and option != "POTIONS" and option != "BOKIMON"){
-								cout << "That's not an option, dumbass. try again: " << endl;
+								slowPrint("That's not an option, dumbass. try again: \n", 6);
 								getline(cin, option);
 							}
 
 							if(option == "BOKIMON"){
 								user.battleTeamPrint();
-								cout << "Would you like to switch BokiMons? YES or NO" << endl;
+								slowPrint("Would you like to switch BokiMons? YES or NO\n", 6);
 								string switchOption;
 								getline(cin, switchOption);
 								while(switchOption != "YES" and switchOption != "NO"){
-									cout << "That's not an option, dumbass. try again: " << endl;
+									slowPrint("That's not an option, dumbass. try again: \n", 6);
 									getline(cin, switchOption);
 								}
 								if(switchOption == "YES"){
-									cout << "Who would you like to switch with?" << endl;
-									cout << "Enter a nickname: ";
+									slowPrint("Who would you like to switch with?\n", 6);
+									slowPrint("Enter a nickname: ", 6);
 									string switchName;
 									getline(cin, switchName);
 									int switchTest = user.switchPokemonBattle(switchName);
 									if(switchTest == -5){
-										cout << "Can't find nickname in the team" << endl;
+										slowPrint("Can't find nickname in the team\n", 6);
 									}
 									else if(switchTest == 15){
-										cout << "Cannot send in BokiMon, out of Health!" << endl;
+										slowPrint("Cannot send in BokiMon, out of Health!\n", 6);
 									}
 									else{
 										fightPosition = switchTest;
@@ -848,7 +853,7 @@ int main(){
 							}
 
 							else if(option == "ATTACK"){
-								cout << "Attacking!" << endl;
+								slowPrint("Attacking!\n", 6);
 								user.fightWild(fightPosition);
 								user.fightBoss(bossPosition, fightPosition);
 							}
@@ -856,16 +861,16 @@ int main(){
 							else if(option == "POTIONS"){
 								int pot = potions.potionUse();
 								if(pot == 0){
-									cout << "No potions left to use!" << endl;
+									slowPrint("No potions left to use!\n", 6);
 								}
 								else{
-									cout << "Healing!" << endl;
+									slowPrint("Healing!\n", 6);
 									user.potionHeal(fightPosition, pot);
 								}
 							}
 
 							else if(option == "QUIT"){
-								cout << "quitting" << endl;
+								slowPrint("quitting\n", 6);
 								break;
 							}
 
@@ -873,7 +878,7 @@ int main(){
 								bossPosition++;
 							}
 							if(bossPosition == 6){
-								cout << "You've done it! You have became the BOKIMON CHAMPION!!!" << endl;
+								slowPrint("You've done it! You have became the BOKIMON CHAMPION!!!\n", 6);
 								exit(0);
 								user.levelUpTeam();
 								bossNumber++;
