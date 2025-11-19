@@ -26,7 +26,6 @@ The bullet points below are to help you move along in the program and get it run
 - Some functions require the use of .txt files (`display.txt` and `wildforest.txt`), so make sure these files are in the same directory as the executable.
 - **Use CAPSLOCK** - All of the decisions made by the user are case sensitive, with the default of all options in uppercase. For example if the program asks for "YES" or "NO", it will not accept "yes" or "no".
 - **Text Display**: The game features a character-by-character text animation system. ASCII art displays instantly, while dialogue text appears at 6ms per character and borders at 3ms per character, giving you time to read the output.
-- Not all edge cases and/or functions have been ironed out yet. There may be times where you do need to restart the program.
 
 ## Features
 
