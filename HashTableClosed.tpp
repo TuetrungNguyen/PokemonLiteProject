@@ -7,8 +7,6 @@
 #include <cctype>
 using namespace std;
 
-// Forward declarations - functions defined in generalfunctions.tpp
-// These will be available when main.cpp includes generalfunctions.hpp
 void slowPrint(const string& text, int delayMs);
 string getASCIIArt(const string& pokemonName);
 

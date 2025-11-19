@@ -44,7 +44,7 @@ void slowPrint(const string& text, int delayMs){
 }
 
 /*
- * Asymptotic Analysis - O(1)
+ * Asymptotic Analysis - O(n) where n is length of pokemonName (bounded by max Pokemon name length)
  * Returns ASCII art for a Pokemon by name (max 10 lines)
  */
 string getASCIIArt(const string& pokemonName){

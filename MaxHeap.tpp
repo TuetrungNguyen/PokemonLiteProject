@@ -12,8 +12,9 @@ void MaxHeap<T>::heapsort() {
     T * aux;
     aux = new T[n];
     int temp = n;
-    HeapSortRec(maxSize - 1, aux);
+    HeapSortRec(n - 1, aux);  // Fixed: use n-1 instead of maxSize-1
     n = temp;
+    delete[] buffer;  // Fixed: delete old buffer to prevent memory leak
     buffer = aux;
 
 //    T * aux;
@@ -60,7 +61,7 @@ void MaxHeap<T>::HeapSortRec(int position, T aux[]){
 /*
  * Asymptotic Case 1 - O(1)
  *
- * Asymptotic Case 2 - O(1)
+ * Asymptotic Case 2 - O(log n) - due to siftUp operation
  * */
 
 //INSERT FOR THE MIN HEAP
@@ -86,7 +87,7 @@ void MaxHeap<T>::insert(const T& k) {
 /*
  * Asymptotic Case 1 - O(1)
  *
- * Asymptotic Case 2 - O(1)
+ * Asymptotic Case 2 - O(log n) - due to siftUpMax operation
  * */
 
 
@@ -120,6 +121,7 @@ void MaxHeap<T>::insertMax(const T& k) {
 template <typename T>
 void MaxHeap<T>::insert(const T NEW_BUFFER[], const int NEW_MAX_SIZE) {
     if(NEW_MAX_SIZE != maxSize){
+        delete[] buffer;  // Fixed: delete old buffer to prevent memory leak
         buffer = new T[NEW_MAX_SIZE];
         maxSize = NEW_MAX_SIZE;
     }
@@ -179,6 +181,7 @@ void MaxHeap<T>::insertRec(const T NEW_BUFFER[], int position, int secondPos) {
 template <typename T>
 void MaxHeap<T>::insertMax(const T NEW_BUFFER[], const int NEW_MAX_SIZE) {
     if(NEW_MAX_SIZE != maxSize){
+        delete[] buffer;  // Fixed: delete old buffer to prevent memory leak
         buffer = new T[NEW_MAX_SIZE];
         maxSize = NEW_MAX_SIZE;
     }
@@ -391,11 +394,11 @@ void MaxHeap<T>::removeRootMax() {
  *
  * Asymptotic Analysis Case 2 - O(1)
  *
- * Asymptotic Analysis Case 3 - O(n)
+ * Asymptotic Analysis Case 3 - O(log n) - worst case traverses height of tree
  *
  * Asymptotic Analysis Case 4 - O(1)
  *
- * Asymptotic Analysis Case 5 - O(n)
+ * Asymptotic Analysis Case 5 - O(log n) - worst case traverses height of tree
  * */
 
 
@@ -463,7 +466,7 @@ void MaxHeap<T>::siftDown(int r) {
  *
  * Asymptotic Analysis Case 2 - O(1)
  *
- * Asymptotic Analysis Case 3 - O(n)
+ * Asymptotic Analysis Case 3 - O(log n) - worst case traverses height of tree
  * */
 
 
@@ -503,11 +506,11 @@ void MaxHeap<T>::siftUp(int r) {
  *
  * Asymptotic Analysis Case 2 - O(1)
  *
- * Asymptotic Analysis Case 3 - O(n)
+ * Asymptotic Analysis Case 3 - O(log n) - worst case traverses height of tree
  *
  * Asymptotic Analysis Case 4 - O(1)
  *
- * Asymptotic Analysis Case 5 - O(n)
+ * Asymptotic Analysis Case 5 - O(log n) - worst case traverses height of tree
  * */
 
 
@@ -564,7 +567,7 @@ void MaxHeap<T>::siftDownMax(int r) {
  *
  * Asymptotic Analysis Case 2 - O(1)
  *
- * Asymptotic Analysis Case 3 - O(n)
+ * Asymptotic Analysis Case 3 - O(log n) - worst case traverses height of tree
  * */
 
 
@@ -679,7 +682,7 @@ void MaxHeap<T>::copyRec(const MaxHeap<T>& copyObj, int position) {
 }
 
 /*
- * Asymptotic Analysis Case 1 - O(1)
+ * Asymptotic Analysis - O(n) - linear search through array
  * */
 
 //Function used to find a specific element in the array. Calls on the recursive portion
@@ -691,7 +694,7 @@ int MaxHeap<T>::find(const T& target) const {
 }
 
 /*
- * Asymptotic Analysis Case 1 - O(1)
+ * Asymptotic Analysis - O(n) - linear search through array
  * */
 
 //Recursive portion of the find function.
